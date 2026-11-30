@@ -1,0 +1,294 @@
+/* ===== Culori ===== */
+:root {
+  --fundal: #f4efe8;     /* crem cald */
+  --alb: #fffdf9;        /* alb cald */
+  --ardezie: #3f4c5c;    /* albastru-gri închis */
+  --ardezie2: #56657a;   /* albastru-gri mai deschis */
+  --nisip: #b39b7f;      /* maro nisipiu (accent) */
+  --nisip-pal: #ece3d7;  /* bej pal */
+  --text: #3b3a38;       /* text */
+}
+
+/* ===== General ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, #efe5d8 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, #e3e6ea 0%, transparent 45%),
+    var(--fundal);
+  min-height: 100vh;
+}
+
+/* ===== Meniul de sus ===== */
+.meniu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8%;
+  background: rgba(255, 253, 249, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(63, 76, 92, 0.08);
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--ardezie);
+}
+
+.logo::first-letter {
+  color: var(--nisip);
+}
+
+.meniu a {
+  margin-left: 28px;
+  color: var(--ardezie2);
+  text-decoration: none;
+  font-size: 15px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.meniu a:hover {
+  color: var(--ardezie);
+  border-bottom-color: var(--nisip);
+}
+
+/* ===== Cardul CV ===== */
+.cv {
+  max-width: 980px;
+  margin: 45px auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  background: var(--alb);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(63, 76, 92, 0.14);
+  animation: apare 0.8s ease;
+}
+
+@keyframes apare {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Coloana stângă ===== */
+.lateral {
+  background: linear-gradient(180deg, #46546a 0%, var(--ardezie) 100%);
+  color: #f1ece4;
+  padding: 45px 30px;
+  text-align: center;
+}
+
+.profil {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--alb);
+  outline: 2px solid var(--nisip);
+  outline-offset: 5px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.lateral h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 22px 0 6px;
+  letter-spacing: 1px;
+}
+
+.rol {
+  margin: 0;
+  color: var(--nisip-pal);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.lateral h3 {
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--nisip);
+  margin: 34px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(241, 236, 228, 0.2);
+  scroll-margin-top: 80px;
+}
+
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-size: 14px;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ic {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(179, 155, 127, 0.25);
+  color: var(--nisip-pal);
+  font-size: 13px;
+}
+
+/* Limbile */
+.limba {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.limba span:last-child {
+  color: var(--nisip);
+}
+
+/* Etichete (tehnologii) */
+.etichete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etichete span {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  background: rgba(241, 236, 228, 0.1);
+  border: 1px solid rgba(179, 155, 127, 0.5);
+  color: #f1ece4;
+  transition: 0.3s;
+}
+
+.etichete span:hover {
+  background: var(--nisip);
+  color: var(--alb);
+}
+
+/* ===== Coloana dreaptă ===== */
+.continut {
+  padding: 45px 45px;
+}
+
+.bloc {
+  margin-bottom: 32px;
+  scroll-margin-top: 80px;
+}
+
+.continut h2 {
+  color: var(--ardezie);
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.continut h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--nisip);
+}
+
+.continut h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--nisip), transparent);
+}
+
+.continut p {
+  line-height: 1.7;
+  margin: 4px 0;
+}
+
+/* Cardurile din dreapta */
+.item {
+  background: #faf6f0;
+  border-left: 3px solid var(--nisip);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  transition: 0.3s;
+}
+
+.item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 18px rgba(63, 76, 92, 0.1);
+}
+
+.item h4 {
+  margin: 2px 0;
+  color: var(--ardezie);
+}
+
+.data {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--alb);
+  background: var(--nisip);
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.foto {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-top: 6px;
+  box-shadow: 0 10px 25px rgba(63, 76, 92, 0.15);
+}
+
+footer {
+  text-align: center;
+  padding-bottom: 30px;
+  color: var(--ardezie2);
+  font-size: 13px;
+}
+
+/* ===== Telefon ===== */
+@media (max-width: 750px) {
+  .cv {
+    grid-template-columns: 1fr;
+    margin: 20px 10px;
+  }
+  .meniu a {
+    margin-left: 12px;
+  }
+}

@@ -1,0 +1,30 @@
+services:
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      - css
+      - images
+    networks:
+      - cvnet
+
+  css:
+    build: ./css
+    networks:
+      - cvnet
+
+  images:
+    build: ./images/img
+    networks:
+      - cvnet
+
+  lab1:
+    build: ./SmartTimerManager
+    ports:
+      - "6080:6080"
+    networks:
+      - cvnet
+
+networks:
+  cvnet:
