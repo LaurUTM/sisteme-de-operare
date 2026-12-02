@@ -1,0 +1,221 @@
+/* Foaia de stil este servita dintr-un container separat, pe portul 8082 */
+
+:root {
+    --fundal: #23242b;
+    --panou: #2b2d36;
+    --accent: #e0a458;
+    --accent-slab: #3a3327;
+    --text: #e6e4e1;
+    --text-slab: #9b9792;
+    --margine: #3a3c46;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--fundal);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 44px 16px;
+}
+
+/* ---------------------------------------------------------------- antet */
+
+.antet {
+    max-width: 760px;
+    margin: 0 auto 26px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 26px;
+    border-bottom: 2px solid var(--margine);
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: grayscale(20%);
+}
+
+.antet h1 {
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+}
+
+.subtitlu {
+    color: var(--accent);
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.grupa {
+    color: var(--text-slab);
+    font-size: 13.5px;
+    font-family: Consolas, "Courier New", monospace;
+    margin-top: 6px;
+}
+
+/* ---------------------------------------------------------------- sectiuni */
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.card {
+    padding-left: 18px;
+    border-left: 2px solid var(--margine);
+}
+
+.card h2 {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------- liste */
+
+.etichete {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.etichete li {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    color: var(--accent);
+    background: var(--accent-slab);
+    padding: 3px 11px;
+    border-radius: 3px;
+}
+
+.intrare h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.intrare h3 a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+}
+
+.intrare h3 a:hover {
+    border-bottom-style: solid;
+}
+
+.intrare p {
+    font-size: 14.5px;
+    color: var(--text-slab);
+}
+
+.lista {
+    list-style: none;
+}
+
+.lista li {
+    padding: 5px 0;
+    font-size: 15px;
+    display: flex;
+    gap: 12px;
+}
+
+.lista strong {
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--accent);
+    font-weight: 400;
+    font-size: 14px;
+    min-width: 42px;
+    flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------- containere */
+
+.containere {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+}
+
+.container-box {
+    background: var(--panou);
+    border-radius: 3px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.port {
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.container-box strong {
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.container-box span:last-child {
+    color: var(--text-slab);
+    font-size: 12.5px;
+}
+
+/* ---------------------------------------------------------------- contact */
+
+.contact {
+    font-size: 15px;
+    color: var(--text-slab);
+}
+
+.contact a {
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+}
+
+.contact a:hover {
+    border-bottom-style: solid;
+}
+
+/* ---------------------------------------------------------------- telefon */
+
+@media (max-width: 600px) {
+    .antet {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card {
+        padding-left: 14px;
+    }
+}

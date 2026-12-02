@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="4" fill="#3a3c46"/>
+  <text x="60" y="76" font-family="Consolas, monospace" font-size="42"
+        fill="#e0a458" text-anchor="middle">RM</text>
+</svg>

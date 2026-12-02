@@ -1,0 +1,51 @@
+
+#   web  -> http://localhost:8080
+#   imagini  -> http://localhost:8081
+#   css      -> http://localhost:8082
+#   timer    -> http://localhost:8083  (si docker logs lab7-timer)
+
+services:
+
+  web:
+    build: ./web
+    image: lab7-web
+    container_name: lab7-web
+    ports:
+      - "8080:80"
+    networks:
+      - lab7
+    restart: unless-stopped
+
+  imagini:
+    build: ./imagini
+    image: lab7-imagini
+    container_name: lab7-imagini
+    ports:
+      - "8081:80"
+    networks:
+      - lab7
+    restart: unless-stopped
+
+  css:
+    build: ./css
+    image: lab7-css
+    container_name: lab7-css
+    ports:
+      - "8082:80"
+    networks:
+      - lab7
+    restart: unless-stopped
+
+  timer:
+    build: ./timer
+    image: lab7-timer
+    container_name: lab7-timer
+    ports:
+      - "8083:80"
+    networks:
+      - lab7
+    restart: unless-stopped
+
+networks:
+  lab7:
+    driver: bridge
