@@ -1,0 +1,14 @@
+services:
+  javafx-app:
+    build: .
+    image: javafx-app:1.0
+    container_name: javafx-app
+    environment:
+      DISPLAY: ${X11_DISPLAY:-host.docker.internal:0}
+      XAUTHORITY: /tmp/x11-authority
+    volumes:
+      - type: bind
+        source: ${X11_AUTH_FILE:-/tmp/.javafx-xauth}
+        target: /tmp/x11-authority
+        read_only: true
+    init: true
