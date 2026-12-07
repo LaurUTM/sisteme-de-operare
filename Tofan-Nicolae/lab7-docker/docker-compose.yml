@@ -1,0 +1,16 @@
+services:
+  web:
+    build: ./web
+    container_name: cv-web
+    ports:
+      - "8080:80"
+  images:
+    build: ./images
+    container_name: cv-images
+    ports:
+      - "8091:80"
+  css:
+    build: ./css
+    container_name: cv-css
+    ports:
+      - "8082:80"
