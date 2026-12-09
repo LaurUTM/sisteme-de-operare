@@ -1,0 +1,24 @@
+services:
+  paznic:                     # containerul 1: programul Java (lab 1 + lab 5): API admin + pagina de login
+    build: ./paznic
+    environment:
+      DATE: /data                 # aici se scriu parole.txt si autentificari.log
+      INTERVAL: "30"              # credentiale noi la fiecare 30 de secunde (timer-ul)
+      TZ: Europe/Chisinau         # ora Moldovei in jurnal (altfel ar fi UTC)
+    volumes:
+      - ./date:/data          # folderul "date" de pe calculator apare in container (logurile raman)
+    ports:
+      - "8080:8080"           # pagina de LOGIN: http://localhost:8080 (pazita de firewall)
+    cap_add:
+      - NET_ADMIN             # dreptul de a modifica firewall-ul (iptables) in container
+    networks: [retea]
+
+  web:                        # containerul 2: pagina de ADMIN (nginx)
+    build: ./web
+    ports:
+      - "8091:80"             # admin: http://localhost:8091
+    depends_on: [paznic]
+    networks: [retea]
+
+networks:
+  retea:                      # retea comuna: containerele se gasesc dupa nume

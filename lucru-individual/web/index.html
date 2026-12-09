@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paznic · Administrare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">PAZNIC<span>admin</span></div>
+    <nav>
+      <a href="#" data-tab="toate" class="activ">Panou general</a>
+      <a href="#" data-tab="acces">Acces utilizator</a>
+      <a href="#" data-tab="firewall">Firewall</a>
+      <a href="#" data-tab="jurnal">Jurnal</a>
+    </nav>
+    <div class="host">
+      <div>host: <b>paznic</b></div>
+      <div>docker · 2 containere</div>
+      <div>Cucerescu Liviu · IA-241</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="crumb">Administrare / <b id="crumb">Panou general</b></div>
+      <div class="dreapta">
+        <span id="pill" class="pill">–</span>
+        <span id="ceas" class="ceas"></span>
+      </div>
+    </header>
+
+    <div class="continut">
+      <!-- Rezumat -->
+      <section id="panou" class="statistici">
+        <div class="stat">
+          <div class="titlu">Port 8080 (login)</div>
+          <div class="valoare" id="statPort">–</div>
+          <div class="sub" id="statPortSub">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="titlu">Credențiale noi în</div>
+          <div class="valoare"><span id="statRamase">–</span> s</div>
+          <div class="bara"><div id="baraRamase"></div></div>
+          <div class="sub" id="statSchimbari">&nbsp;</div>
+        </div>
+        <div class="stat">
+          <div class="titlu">Autentificări reușite</div>
+          <div class="valoare verde" id="statOk">0</div>
+          <div class="sub">din jurnal</div>
+        </div>
+        <div class="stat">
+          <div class="titlu">Încercări eșuate</div>
+          <div class="valoare rosu" id="statEsuat">0</div>
+          <div class="sub">din jurnal</div>
+        </div>
+      </section>
+
+      <!-- Acces utilizator -->
+      <section id="acces" class="panou">
+        <div class="panou-cap">
+          <h2>Acces utilizator</h2>
+          <a class="link" href="http://localhost:8080" target="_blank">localhost:8080 ↗</a>
+        </div>
+        <div class="panou-corp">
+          <div class="cred">
+            <span class="eticheta">Utilizator / parolă</span>
+            <code id="cred">–</code>
+            <span class="sub" id="credSub"></span>
+          </div>
+          <p class="nota">Se schimbă automat la fiecare <span id="intervalTxt">30</span> s (timer) și imediat după o încercare greșită.
+            Valorile curente sunt salvate și în <code>date/parole.txt</code>.</p>
+        </div>
+      </section>
+
+      <!-- Firewall -->
+      <section id="firewall" class="panou">
+        <div class="panou-cap">
+          <h2>Firewall · iptables · lanțul INPUT</h2>
+          <div class="unelte">
+            <button id="adaugaBtn" class="btn principal" onclick="fw('adauga')">Adaugă regula ACCEPT 8080</button>
+            <button class="btn pericol" onclick="fw('sterge')">Șterge regula</button>
+            <button class="btn" onclick="fw('verifica')">Verifică</button>
+          </div>
+        </div>
+        <div id="avertizare" class="avertizare" hidden></div>
+        <table>
+          <thead><tr><th style="width:60px">#</th><th>Acțiune</th><th>Protocol</th><th>Port destinație</th><th>Efect</th></tr></thead>
+          <tbody id="reguli"></tbody>
+        </table>
+        <details>
+          <summary>Ieșirea ultimei comenzi</summary>
+          <pre id="fwOut">–</pre>
+        </details>
+      </section>
+
+      <!-- Jurnal -->
+      <section id="jurnal" class="panou">
+        <div class="panou-cap">
+          <h2>Jurnal</h2>
+          <span class="sub">salvat în <code>date/autentificari.log</code></span>
+        </div>
+        <div class="derulare"><table>
+          <thead><tr><th style="width:190px">Data / ora</th><th style="width:130px">Tip</th><th>Detalii</th></tr></thead>
+          <tbody id="jurnalRanduri"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+    // Cere starea de la paznic (nginx -> /api/stare -> containerul paznic:9090)
+    async function actualizeaza() {
+      let s;
+      try { s = await (await fetch('/api/stare')).json(); }
+      catch (e) { $('pill').textContent = 'paznic indisponibil'; $('pill').className = 'pill rosu'; return; }
+
+      // starea portului: DESCHIS / BLOCAT / ÎNCHIS
+      const stare = s.firewall ? 'deschis' : (s.blocat ? 'blocat' : 'inchis');
+      const text = { deschis: 'Deschis', blocat: 'Blocat', inchis: 'Închis' }[stare];
+      $('statPort').textContent = text;
+      $('statPort').className = 'valoare ' + { deschis: 'verde', blocat: 'rosu', inchis: 'gri' }[stare];
+      $('statPortSub').textContent = s.blocat ? 'redeschidere posibilă în ' + s.blocat + ' s' : (s.firewall ? 'login permis' : 'login refuzat');
+      $('pill').textContent = 'Port 8080: ' + text + (s.blocat ? ' · ' + s.blocat + ' s' : '');
+      $('pill').className = 'pill ' + { deschis: 'verde', blocat: 'rosu', inchis: 'gri' }[stare];
+
+      // credențiale + timer
+      $('cred').textContent = s.utilizator + ' / ' + s.parola;
+      $('credSub').textContent = 'următoarele în ' + s.ramase + ' s';
+      $('statRamase').textContent = s.ramase;
+      $('baraRamase').style.width = (s.ramase / s.interval * 100) + '%';
+      $('statSchimbari').textContent = 'interval ' + s.interval + ' s · ' + s.schimbari + ' schimbări';
+      $('intervalTxt').textContent = s.interval;
+
+      // blocarea după o parolă greșită
+      $('adaugaBtn').disabled = s.blocat > 0;
+      $('avertizare').hidden = !s.blocat;
+      $('avertizare').textContent = 'Încercare de autentificare eșuată: portul 8080 a fost închis automat. ' +
+        'Regula ACCEPT poate fi adăugată din nou în ' + s.blocat + ' s.';
+
+      // tabelul de reguli
+      $('reguli').innerHTML = s.reguli.length ? s.reguli.map(r =>
+        `<tr><td>${esc(r.nr)}</td><td><span class="eticheta-tip ${esc(r.actiune)}">${esc(r.actiune)}</span></td>` +
+        `<td>${esc(r.prot)}</td><td class="mono">${esc(r.port)}</td>` +
+        `<td class="sub">${r.actiune === 'ACCEPT' ? 'conexiunea trece' : 'conexiunea e refuzată'}</td></tr>`).join('')
+        : '<tr><td colspan="5" class="sub">nicio regulă</td></tr>';
+
+      // jurnalul: "data | TIP | detalii"
+      let ok = 0, esuat = 0;
+      $('jurnalRanduri').innerHTML = s.jurnal.map(l => {
+        const [data, tip, ...rest] = l.split(' | ');
+        if (tip === 'LOGIN_OK') ok++;
+        if (tip === 'LOGIN_ESUAT') esuat++;
+        return `<tr><td class="mono">${esc(data)}</td><td><span class="eticheta-tip ${esc(tip)}">${esc(tip)}</span></td>` +
+               `<td class="mono">${esc(rest.join(' | '))}</td></tr>`;
+      }).join('');
+      $('statOk').textContent = ok;
+      $('statEsuat').textContent = esuat;
+    }
+
+    async function fw(actiune) {
+      const r = await (await fetch('/api/firewall/' + actiune, { method: 'POST' })).json();
+      $('fwOut').textContent = r.rezultat;
+      actualizeaza();
+    }
+
+    // Meniul din stânga: fiecare buton arată doar secțiunea lui ("Panou general" = tot)
+    const sectiuni = ['panou', 'acces', 'firewall', 'jurnal'];
+    document.querySelectorAll('nav a').forEach(a => a.onclick = e => {
+      e.preventDefault();
+      const tab = a.dataset.tab;
+      document.querySelectorAll('nav a').forEach(x => x.classList.toggle('activ', x === a));
+      sectiuni.forEach(id => $(id).hidden = !(tab === 'toate' || tab === id));
+      $('crumb').textContent = a.textContent;
+    });
+
+    setInterval(() => $('ceas').textContent = new Date().toLocaleTimeString('ro-RO'), 1000);
+    actualizeaza();
+    setInterval(actualizeaza, 1000);
+  </script>
+</body>
+</html>
