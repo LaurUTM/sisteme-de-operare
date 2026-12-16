@@ -1,0 +1,44 @@
+2026-12-08 14:19:03,990 INFO Monitor pornit; prag baterie=20%.
+2026-12-08 14:19:04,463 INFO Nivel baterie: 40%.
+2026-12-08 14:19:20,861 INFO Monitor oprit.
+2026-12-08 14:19:43,426 INFO Monitor pornit; prag baterie=20%.
+2026-12-08 14:19:43,750 INFO Nivel baterie: 39%.
+2026-12-08 14:22:20,707 INFO Monitor pornit; prag baterie=40%.
+2026-12-08 14:22:21,188 INFO Nivel baterie: 35%.
+2026-12-08 14:22:21,937 INFO Luminozitate setată la 30% (inițial 100%).
+2026-12-08 14:22:22,185 WARNING Eroare la ajustarea procesului notepad: PowerShell a returnat codul 1
+2026-12-08 14:22:22,185 INFO Mod de economisire aplicat la 35%.
+2026-12-08 14:22:52,586 INFO Nivel baterie: 34%.
+2026-12-08 14:23:22,898 INFO Nivel baterie: 33%.
+2026-12-08 14:23:53,218 INFO Nivel baterie: 32%.
+2026-12-08 14:24:02,883 INFO Luminozitatea inițială 100% a fost restaurată.
+2026-12-08 14:24:02,883 INFO Monitor oprit.
+2026-12-08 14:24:12,456 INFO Monitor pornit; prag baterie=40%.
+2026-12-08 14:24:12,765 INFO Nivel baterie: 32%.
+2026-12-08 14:24:13,412 INFO Luminozitate setată la 30% (inițial 100%).
+2026-12-08 14:24:13,686 INFO Prioritate BelowNormal setată pentru notepad (PID 23756).
+2026-12-08 14:24:13,686 INFO Mod de economisire aplicat la 32%.
+2026-12-08 14:24:44,012 INFO Nivel baterie: 31%.
+2026-12-08 14:25:14,315 INFO Nivel baterie: 30%.
+2026-12-08 14:25:44,854 INFO Nivel baterie: 30%.
+2026-12-08 14:26:15,391 INFO Nivel baterie: 30%.
+2026-12-08 14:26:45,972 INFO Nivel baterie: 29%.
+2026-12-08 14:27:16,481 INFO Nivel baterie: 29%.
+2026-12-08 14:27:47,032 INFO Nivel baterie: 28%.
+2026-12-08 14:27:51,478 INFO Luminozitatea inițială 100% a fost restaurată.
+2026-12-08 14:27:51,857 INFO Prioritatea inițială Normal restaurată pentru PID 23756.
+2026-12-08 14:27:51,857 INFO Monitor oprit.
+2026-12-08 14:36:48,945 INFO Monitor pornit; prag baterie=40%.
+2026-12-08 14:36:49,296 INFO Nivel baterie: 20%.
+2026-12-08 14:36:49,906 INFO Luminozitate setată la 30% (inițial 100%).
+2026-12-08 14:36:50,176 INFO Prioritate BelowNormal setată pentru notepad (PID 23756).
+2026-12-08 14:36:50,176 INFO Mod de economisire aplicat la 20%.
+2026-12-08 14:37:20,726 INFO Nivel baterie: 19%.
+2026-12-08 14:37:35,287 INFO Luminozitatea inițială 100% a fost restaurată.
+2026-12-08 14:37:35,664 INFO Prioritatea inițială Normal restaurată pentru PID 23756.
+2026-12-08 14:37:35,664 INFO Monitor oprit.
+2026-12-16 15:15:21,689 INFO Monitor pornit; prag baterie=40%.
+2026-12-16 15:15:22,211 INFO Nivel baterie: 100%.
+2026-12-16 15:15:33,821 INFO Monitor oprit.
+2026-12-16 15:18:16,877 INFO Monitor pornit; prag baterie=40%.
+2026-12-16 15:18:17,340 INFO Nivel baterie: 100%.

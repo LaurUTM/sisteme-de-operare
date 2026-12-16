@@ -1,0 +1,16 @@
+.battery-lab{background:linear-gradient(135deg,#111d2d,#172a3a);border-top:1px solid rgba(164,199,220,.12)}
+.battery-lab h2{max-width:720px}
+.battery-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,6vw,80px);align-items:start;margin-top:34px}
+.battery-layout p,.battery-note{color:#afbdc9;line-height:1.75}
+.battery-run{padding:26px;border:1px solid rgba(164,199,220,.2);border-radius:16px;background:rgba(255,255,255,.035)}
+.battery-run h3{margin:18px 0 14px}
+.battery-run p{font-size:.92rem}
+.battery-tag{font-size:.7rem;letter-spacing:.12em;color:#8fdcc3}
+.run-command{display:block;padding:14px 16px;border-radius:8px;background:#0c1420;color:#a6f0d1;overflow-wrap:anywhere}
+.battery-note{margin-top:28px;padding-top:18px;border-top:1px solid rgba(164,199,220,.12);font-size:.9rem}
+.battery-log-panel{margin-top:34px;padding:22px;border:1px solid rgba(164,199,220,.2);border-radius:16px;background:#0c1420}
+.battery-log-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.battery-log-heading h3{margin:0}
+#lab5-log-updated{color:#8fdcc3;font-size:.8rem}
+#lab5-log{max-height:320px;min-height:100px;margin:18px 0 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#bdcbd6;font: .82rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:700px){.battery-layout{grid-template-columns:1fr}}

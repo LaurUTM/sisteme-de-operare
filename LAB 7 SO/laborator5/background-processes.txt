@@ -1,0 +1,3 @@
+# Procese de trecut la prioritatea BelowNormal la pragul bateriei.
+# Un nume de proces pe linie, fără extensia .exe.
+notepad

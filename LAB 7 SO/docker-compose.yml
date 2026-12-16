@@ -1,0 +1,24 @@
+services:
+  cv-web:
+    build: .
+    image: lab7-cv-web:1.0
+    ports:
+      - "8080:80"
+    volumes:
+      - ./laborator5/logs:/usr/share/nginx/html/lab5-logs:ro
+    depends_on:
+      timer-api:
+        condition: service_healthy
+    networks: [lab7-net]
+    restart: unless-stopped
+  timer-api:
+    build: ./api
+    image: lab7-timer-api:1.0
+    environment:
+      TZ: Europe/Chisinau
+    expose: ["3000"]
+    networks: [lab7-net]
+    restart: unless-stopped
+networks:
+  lab7-net:
+    driver: bridge

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>CV | Laborator Docker</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/timers.css">
+  <link rel="stylesheet" href="/battery.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#acasa">CV<span>.</span></a><nav><a href="#despre">Despre</a><a href="#competente">Competențe</a><a href="#laborator5">Laboratorul 5</a><a href="#contact">Contact</a></nav></header>
+  <main id="acasa">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">PORTOFOLIU PERSONAL · LABORATOR 7</p><h1>Construiesc<br><span>idei digitale.</span></h1><p class="intro">Student la informatică, pasionat de sisteme de operare, dezvoltare web și tehnologii cloud.</p><a class="button" href="#despre">Descoperă profilul <span>↘</span></a></div>
+      <div class="portrait-wrap"><img id="portrait" src="/portrait.svg" alt="Ilustrație geometrică de profil"><div class="portrait-tag">PROFILE<br>IMAGE SERVICE</div></div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+    <section id="despre" class="section about"><div><p class="eyebrow">01 / DESPRE MINE</p><h2>Învăț prin<br>proiecte reale.</h2></div><div><p>Sunt student în domeniul tehnologiilor informaționale. Îmi place să înțeleg cum funcționează sistemele și să transform ideile în aplicații simple, utile și ușor de distribuit.</p><p>Acest CV demonstrativ este servit de Nginx, iar datele profilului sunt furnizate de un serviciu Node.js separat, într-o rețea Docker Compose.</p><span class="status"><i></i><span id="api-status">Se verifică serviciile...</span></span></div></section>
+    <section id="competente" class="section skills"><p class="eyebrow">02 / COMPETENȚE</p><h2>Instrumente cu care<br>lucrez.</h2><div class="skill-grid"><article><b>01</b><h3>Linux & CLI</h3><p>Comenzi, procese și administrarea de bază a sistemului.</p></article><article><b>02</b><h3>Docker</h3><p>Imagini, containere, rețele, volume și Docker Compose.</p></article><article><b>03</b><h3>Web</h3><p>HTML, CSS și JavaScript pentru interfețe responsive.</p></article></div></section>
+    <section id="laborator1" class="section timers"><p class="eyebrow">LABORATORUL 1 · SARCINA ECHIPEI</p><h2>Planificator<br>de temporizatoare.</h2><p class="timer-lead">Cele patru comportamente din aplicația originală: pornire după un interval, la o oră exactă, repetare periodică și pornire la o oră exactă urmată de repetare.</p>
+      <div class="timer-grid">
+        <form class="timer-card" data-kind="interval"><span class="card-number">01</span><h3>După un interval</h3><p>O singură execuție după numărul de secunde ales.</p><label>Secunde<input name="seconds" type="number" min="0.1" step="0.1" value="3" required></label><button class="timer-start" type="submit">Pornește</button></form>
+        <form class="timer-card" data-kind="exact"><span class="card-number">02</span><h3>La timp exact</h3><p>O singură execuție la următoarea oră și minut introduse.</p><div class="time-inputs"><label>Ora<input name="hour" type="number" min="0" max="23" required></label><label>Minut<input name="minute" type="number" min="0" max="59" required></label></div><button class="timer-start" type="submit">Programează</button></form>
+        <form class="timer-card" data-kind="period"><span class="card-number">03</span><h3>Cu perioadă</h3><p>Se repetă la fiecare N secunde până la oprire.</p><label>Perioadă, secunde<input name="seconds" type="number" min="0.1" step="0.1" value="2" required></label><button class="timer-start" type="submit">Pornește</button></form>
+        <form class="timer-card" data-kind="repeating"><span class="card-number">04</span><h3>Oră exactă + perioadă</h3><p>Pornește la ora aleasă, apoi se repetă până la oprire.</p><div class="time-inputs"><label>Ora<input name="hour" type="number" min="0" max="23" required></label><label>Minut<input name="minute" type="number" min="0" max="59" required></label></div><label>Perioadă, secunde<input name="seconds" type="number" min="0.1" step="0.1" value="5" required></label><button class="timer-start" type="submit">Programează</button></form>
+      </div>
+      <div class="timer-results"><div><h3>Temporizatoare</h3><div id="timer-list" class="timer-list"><p class="empty-state">Se încarcă starea serviciului...</p></div></div><div><h3>Jurnal de evenimente</h3><ol id="event-list" class="event-list"><li class="empty-state">Evenimentele vor apărea aici.</li></ol></div></div>
+    </section>
+    <section id="laborator5" class="section battery-lab"><p class="eyebrow">LABORATORUL 5 · SARCINA 18</p><h2>Economisirea<br>bateriei în Windows.</h2><div class="battery-layout"><div><p>Monitorul Python verifică bateria la fiecare 30 de secunde. La cel mult 40%, activează un plan temporar cu CPU limitat la 60%, setează luminozitatea la 30% și procesele alese la prioritatea <code>BelowNormal</code>. Sub 20%, contorizează descărcarea critică. La revenirea peste prag sau la oprire, încearcă să restaureze setările memorate.</p><p>Lista inițială conține <code>notepad</code> și poate fi modificată în <code>laborator5/background-processes.txt</code>.</p></div><div class="battery-run"><span class="battery-tag">COMPONENTĂ WINDOWS · PYTHON</span><h3>Pornire monitor</h3><code class="run-command">laborator5\run.bat</code><p>Rulează scriptul pe Windows, în afara containerelor. Confirmarea apare în terminal; jurnalul se salvează în <code>laborator5/logs/</code>.</p></div></div><div class="battery-log-panel"><div class="battery-log-heading"><h3>Jurnal laborator 5</h3><span id="lab5-log-updated">Se încarcă…</span></div><pre id="lab5-log" aria-live="polite">Jurnalul va apărea după pornirea monitorului Python.</pre></div><p class="battery-note">Pagina citește jurnalul din folderul local al proiectului printr-un volum Docker montat doar pentru citire. Laboratoarele 1 și 7 rulează în containere; laboratorul 5 rulează pe Windows pentru a accesa bateria și setările sistemului.</p></section>
+    <section id="contact" class="section contact"><p class="eyebrow">03 / CONTACT</p><h2>Hai să discutăm.</h2><a id="email-link" href="mailto:student@example.com">student@example.com ↗</a></section>
+  </main>
+  <footer><span>© 2026 · CV demonstrativ</span><span>Construit cu Docker Compose</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
