@@ -5,25 +5,13 @@ import java.util.Date;
 import java.util.Timer;
 import java.util.TimerTask;
 
-/**
- * Laboratorul nr. 1 - Planificarea activitatii proceselor utilizand Timer-ul.
- * Echipa 12, ramura grupa-12. Autor: Diordiev Stanislav, gr. IA-251.
- *
- * Fereastra principala a aplicatiei. Contine:
- *  - trei file, cate una pentru fiecare mod de reactie cerut in sarcina:
- *      1. TimerPauza   - reactioneaza dupa un anumit INTERVAL de timp;
- *      2. TimerMesaje  - reactioneaza la un anumit MOMENT (ora exacta);
- *      3. TimerMonitor - reactioneaza cu o PERIOADA indicata;
- *  - un ceas in bara de jos (inca un timer, actualizat la fiecare secunda);
- *  - un jurnal comun in care fiecare timer scrie ce a facut.
- */
 public class TimerMain extends JFrame {
 
     private static final SimpleDateFormat ORA = new SimpleDateFormat("HH:mm:ss");
 
     private final JTextArea jurnal = new JTextArea(8, 60);
     private final JLabel ceas = new JLabel();
-    // Timer-ul ceasului: fir de executie separat, daemon (nu blocheaza inchiderea)
+
     private final Timer timerCeas = new Timer("ceas", true);
 
     public TimerMain() {
@@ -51,11 +39,10 @@ public class TimerMain extends JFrame {
         pack();
         setLocationRelativeTo(null);
 
-        // Timerul ceasului: scheduleAtFixedRate, prima executie imediat, apoi la 1000 ms
         timerCeas.scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
-                String text = "Ora curenta: " + ORA.format(new Date());
+                String text = "ORA CURENTA: " + ORA.format(new Date());
                 SwingUtilities.invokeLater(() -> ceas.setText(text));
             }
         }, 0, 1000);
@@ -63,7 +50,6 @@ public class TimerMain extends JFrame {
         scrieInJurnal("Aplicatia a pornit. Ceasul este actualizat la fiecare secunda.");
     }
 
-    /** Adauga un mesaj in jurnal; poate fi apelata din orice fir de executie. */
     public void scrieInJurnal(String mesaj) {
         String linie = "[" + ORA.format(new Date()) + "] " + mesaj;
         System.out.println(linie);
